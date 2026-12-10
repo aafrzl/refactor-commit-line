@@ -16,6 +16,9 @@ def main() -> int:
     if not 1 <= len(COMMIT_MESSAGE) <= MAX_CHARS or not COMMIT_MESSAGE.strip():
         print(f"line must be 1 to {MAX_CHARS} characters, got {len(COMMIT_MESSAGE)}", file=sys.stderr)
         return 1
+    if "\n" in COMMIT_MESSAGE or "\r" in COMMIT_MESSAGE:
+        print("a commit subject is one line: remove the line break", file=sys.stderr)
+        return 1
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
